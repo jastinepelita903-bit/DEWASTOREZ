@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEWA STORE V.11 | JOKI AMAN TERPERCAYA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600;800&display=swap');
+        
+        :root { --neon: #00ff88; --cyber: #00d2ff; --dark: #010413; }
+        body { background: var(--dark); color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass:hover { border-color: var(--neon); transform: translateY(-5px); box-shadow: 0 10px 40px rgba(0, 255, 136, 0.1); }
+
+        .pay-option {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s; cursor: pointer; position: relative;
+        }
+        .pay-option.selected {
+            border-color: var(--neon);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        input {
+            background: rgba(15, 23, 42, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: #00ff88 !important; border-radius: 14px; padding: 14px; width: 100%; font-size: 12px;
+        }
+
+        .btn-premium {
+            background: linear-gradient(90deg, #00ff88, #00d2ff);
+            color: #000; font-weight: 900; text-transform: uppercase;
+            letter-spacing: 1.5px; transition: 0.5s;
+        }
+        .btn-premium:hover { letter-spacing: 3px; filter: brightness(1.1); }
+
+        /* Brand Badge Small Rectangles */
+        .brand-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .brand-box:hover { border-color: var(--neon); color: var(--neon); background: rgba(0,255,136,0.05); }
+
+    </style>
+</head>
+<body class="pb-24">
+
+    <nav class="p-8 sticky top-0 z-50 backdrop-blur-2xl border-b border-white/5 flex justify-between items-center px-[5%] md:px-[10%]">
+        <div class="orbitron text-2xl font-black tracking-tighter cursor-pointer">
+            <span class="text-[#00ff88]">DEWA</span>STORE
+        </div>
+        <div class="flex bg-white/5 px-6 py-2 rounded-full border border-white/10 items-center gap-4">
+            <span class="text-[10px] text-[#00ff88] font-black orbitron uppercase tracking-widest">System Active</span>
+            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_#22c55e]"></div>
+        </div>
+    </nav>
+
+    <header class="max-w-7xl mx-auto px-6 pt-16 pb-8 text-center">
+        <h1 class="orbitron text-4xl md:text-7xl font-black mb-6 tracking-tighter italic">
+            JOKI AMAN <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00ff88] to-[#00d2ff]">TERPERCAYA</span>
+        </h1>
+        <div class="flex justify-center items-center gap-3 mb-12">
+            <span class="h-[1px] w-8 bg-[#00ff88]"></span>
+            <p class="text-[#00ff88] text-[11px] orbitron tracking-[0.4em] font-black uppercase">FAST RESPON + FAST JOKI</p>
+            <span class="h-[1px] w-8 bg-[#00ff88]"></span>
+        </div>
+
+        <div class="glass p-5 rounded-[32px] max-w-4xl mx-auto flex flex-col md:flex-row gap-4">
+            <input type="text" id="searchInput" onkeyup="searchEngine()" placeholder="Cari layanan impianmu..." class="flex-1">
+            <div class="flex gap-2 overflow-x-auto">
+                <button onclick="filterCat('all')" class="cat-btn bg-[#00ff88] text-black px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest">All</button>
+                <button onclick="filterCat('joki')" class="cat-btn bg-white/5 px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest">Joki</button>
+                <button onclick="filterCat('topup')" class="cat-btn bg-white/5 px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest">Topup</button>
+                <button onclick="filterCat('app')" class="cat-btn bg-white/5 px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest">Apps</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="mainGrid"></main>
+
+    <script>
+        const products = [
+            { id: 1, cat: "joki", tag: "HOT", name: "Joki Bintang (Satuan)", price: 5000, type: "input", icon: "⚔️" },
+            { id: 2, cat: "joki", tag: "BEST", name: "Paket Get Epep Bundle", price: 99000, type: "fixed", icon: "🔥" },
+            { id: 3, cat: "joki", tag: "PRO", name: "Joki Mythic Entry", price: 150000, type: "fixed", icon: "🎖️" },
+            { id: 4, cat: "topup", tag: "LEGAL", name: "FF 140 Diamonds", price: 20000, type: "fixed", icon: "💎" },
+            { id: 5, cat: "topup", tag: "FAST", name: "ML 257 Diamonds", price: 65000, type: "fixed", icon: "🔮" },
+            { id: 6, cat: "app", tag: "1 BULAN", name: "Netflix Premium UHD", price: 35000, type: "fixed", icon: "🎬" },
+            { id: 7, cat: "app", tag: "BEST", name: "Spotify Premium 1 Bln", price: 15000, type: "fixed", icon: "🎵" },
+            { id: 8, cat: "app", tag: "PROMO", name: "YouTube Premium", price: 12000, type: "fixed", icon: "📺" },
+            { id: 9, cat: "joki", tag: "PRO", name: "Push KD 5.0+ (Full)", price: 30000, type: "input", icon: "🎯" },
+            { id: 10, cat: "topup", tag: "LEGAL", name: "Valorant 625 VP", price: 75000, type: "fixed", icon: "🔫" },
+            { id: 11, cat: "app", tag: "PREMIUM", name: "Canva Pro 1 Tahun", price: 25000, type: "fixed", icon: "🎨" },
+            { id: 12, cat: "joki", tag: "FAST", name: "Joki Rank Gold-Plat", price: 25000, type: "fixed", icon: "🛡️" },
+            { id: 13, cat: "app", tag: "DISC", name: "Disney+ Hotstar", price: 20000, type: "fixed", icon: "🏰" },
+            { id: 14, cat: "topup", tag: "READY", name: "PUBG 60 UC", price: 15000, type: "fixed", icon: "🍳" },
+            { id: 15, cat: "joki", tag: "REAL", name: "1000 Follower IG", price: 15000, type: "fixed", icon: "📸" },
+            { id: 16, cat: "joki", tag: "VIRAL", name: "1000 Like TikTok", price: 10000, type: "fixed", icon: "🎵" },
+            { id: 17, cat: "app", tag: "NEW", name: "Prime Video 1 Bln", price: 15000, type: "fixed", icon: "📦" },
+            { id: 18, cat: "topup", tag: "READY", name: "Genshin 60 Genesis", price: 14000, type: "fixed", icon: "✨" },
+            { id: 19, cat: "app", tag: "READY", name: "Vidio Platinum", price: 25000, type: "fixed", icon: "⚽" },
+            { id: 20, cat: "joki", tag: "BEST", name: "Joki Clash Squad", price: 10000, type: "input", icon: "🤜" },
+            { id: 21, cat: "topup", tag: "FAST", name: "FF 355 Diamonds", price: 50000, type: "fixed", icon: "💎" },
+            { id: 22, cat: "topup", tag: "BEST", name: "ML 706 Diamonds", price: 175000, type: "fixed", icon: "🔮" },
+            { id: 23, cat: "app", tag: "AI", name: "ChatGPT Plus Share", price: 50000, type: "fixed", icon: "🤖" },
+            { id: 24, cat: "joki", tag: "PRO", name: "Joki Rank Legend", price: 80000, type: "fixed", icon: "👑" }
+        ];
+
+        let selections = {};
+
+        function renderGrid(items) {
+            const grid = document.getElementById('mainGrid');
+            grid.innerHTML = items.map(p => {
+                if(!selections[p.id]) selections[p.id] = 'DANA';
+                return `
+                <div class="glass p-8 rounded-[40px] flex flex-col justify-between animate__animated animate__fadeInUp">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-2xl border border-white/10">${p.icon}</div>
+                            <span class="text-[9px] bg-[#00ff88]/10 text-[#00ff88] px-3 py-1 rounded-full font-black uppercase tracking-widest">${p.tag}</span>
+                        </div>
+                        <h3 class="orbitron text-[13px] font-black mb-8 min-h-[30px] leading-relaxed uppercase tracking-tight text-gray-200">${p.name}</h3>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="text-[8px] text-gray-500 uppercase font-black mb-3 block">Target Account</label>
+                                <input type="text" id="data-${p.id}" placeholder="ID / Akun">
+                            </div>
+                            ${p.type === 'input' ? `
+                            <div>
+                                <label class="text-[8px] text-gray-500 uppercase font-black mb-3 block">Order Amount</label>
+                                <input type="number" id="qty-${p.id}" value="1" min="1" oninput="recalc(${p.id}, ${p.price})">
+                            </div>` : ''}
+                            <div>
+                                <label class="text-[8px] text-gray-500 uppercase font-black mb-4 block">Payment Gateway</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div onclick="setPay(${p.id}, 'DANA')" id="p-${p.id}-DANA" class="pay-option ${selections[p.id] === 'DANA' ? 'selected' : ''} p-2 rounded-xl text-[8px] font-black text-center">DANA</div>
+                                    <div onclick="setPay(${p.id}, 'GOPAY')" id="p-${p.id}-GOPAY" class="pay-option ${selections[p.id] === 'GOPAY' ? 'selected' : ''} p-2 rounded-xl text-[8px] font-black text-center">GOPAY</div>
+                                    <div onclick="setPay(${p.id}, 'QRIS')" id="p-${p.id}-QRIS" class="pay-option ${selections[p.id] === 'QRIS' ? 'selected' : ''} p-2 rounded-xl text-[8px] font-black text-center">QRIS</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/5">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <p class="text-[8px] text-gray-500 uppercase font-bold">Billing Total</p>
+                                <p class="orbitron text-lg text-white font-black" id="price-${p.id}">Rp ${p.price.toLocaleString('id-ID')}</p>
+                            </div>
+                            <div class="w-8 h-8 bg-[#00ff88]/5 rounded-lg flex items-center justify-center border border-[#00ff88]/20">
+                                <svg class="w-4 h-4 text-[#00ff88]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                        </div>
+                        <button onclick="checkout(${p.id}, '${p.name}', ${p.price}, '${p.type}')" class="btn-premium w-full py-4 rounded-2xl text-[10px] orbitron">Kirim Order</button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function setPay(id, m) {
+            selections[id] = m;
+            document.querySelectorAll(`[id^="p-${id}-"]`).forEach(el => el.classList.remove('selected'));
+            document.getElementById(`p-${id}-${m}`).classList.add('selected');
+        }
+
+        function recalc(id, base) {
+            const qty = document.getElementById(`qty-${id}`).value || 1;
+            document.getElementById(`price-${id}`).innerText = `Rp ${(qty * base).toLocaleString('id-ID')}`;
+        }
+
+        function checkout(id, name, base, type) {
+            const uData = document.getElementById(`data-${id}`).value;
+            const pay = selections[id];
+            const finalP = document.getElementById(`price-${id}`).innerText;
+            const q = type === 'input' ? document.getElementById(`qty-${id}`).value : "1";
+
+            if(!uData) return alert("❌ Data akun wajib diisi!");
+
+            const msg = `⚡ *ORDER JOKI - DEWA STORE V.11* ⚡\n` +
+                        `━━━━━━━━━━━━━━━━━━━━━\n` +
+                        `📦 *Layanan:* ${name}\n` +
+                        `👤 *Data:* ${uData}\n` +
+                        `🔢 *Jumlah:* ${q}\n` +
+                        `💳 *Metode:* ${pay}\n` +
+                        `💰 *Total:* ${finalP}\n` +
+                        `━━━━━━━━━━━━━━━━━━━━━\n` +
+                        `🚀 _Segera diproses ya Admin!_`;
+
+            window.open(`https://wa.me/62895638844949?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function filterCat(c) {
+            const btns = document.querySelectorAll('.cat-btn');
+            btns.forEach(b => { b.classList.remove('bg-[#00ff88]', 'text-black'); b.classList.add('bg-white/5', 'text-white'); });
+            event.target.classList.add('bg-[#00ff88]', 'text-black');
+            const res = c === 'all' ? products : products.filter(p => p.cat === c);
+            renderGrid(res);
+        }
+
+        function searchEngine() {
+            const val = document.getElementById('searchInput').value.toLowerCase();
+            renderGrid(products.filter(p => p.name.toLowerCase().includes(val)));
+        }
+
+        renderGrid(products);
+    </script>
+
+    <footer class="mt-20 p-20 text-center glass border-none">
+        
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+            <div class="brand-box">Itemku</div>
+            <div class="brand-box">Tokopedia</div>
+            <div class="brand-box">Shopee</div>
+            <div class="brand-box">TikTok</div>
+            <div class="brand-box">Instagram</div>
+            <div class="brand-box">Facebook</div>
+            <div class="brand-box">WhatsApp</div>
+        </div>
+
+        <p class="orbitron text-[11px] text-[#00ff88] tracking-[1.5em] mb-4">DEWA ECOSYSTEM</p>
+        
+        <div class="flex justify-center gap-8 text-gray-600 text-[8px] font-black uppercase tracking-widest mb-10">
+            <span>Security: High</span>
+            <span>Uptime: 24/7</span>
+            <span>Server: Ryzen Powered</span>
+        </div>
+
+        <p class="text-[8px] text-gray-800 font-mono tracking-widest uppercase italic">Optimized for Axioo Hype 7 Performance</p>
+    </footer>
+
+</body>
+</html>
